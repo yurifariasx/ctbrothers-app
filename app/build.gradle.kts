@@ -2,7 +2,11 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+
 android {
+    buildFeatures {
+        viewBinding = true
+    }
     namespace = "com.yurifarias.ctbrothers"
     compileSdk {
         version = release(37)
