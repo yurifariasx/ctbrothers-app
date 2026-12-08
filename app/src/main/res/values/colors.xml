@@ -2,4 +2,29 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Marca: verde neon do logo -->
+    <color name="ctb_primary">#FF8BE443</color>
+    <color name="ctb_on_primary">#FF0F2A00</color>
+    <color name="ctb_primary_container">#FF266B13</color>
+    <color name="ctb_on_primary_container">#FFC9F5A5</color>
+
+    <!-- Apoio: prata metálico das letras -->
+    <color name="ctb_secondary">#FFBFC4BB</color>
+    <color name="ctb_on_secondary">#FF1B2018</color>
+    <color name="ctb_secondary_container">#FF2C312A</color>
+    <color name="ctb_on_secondary_container">#FFDDE2D9</color>
+
+    <!-- Fundos e superfícies: preto esverdeado -->
+    <color name="ctb_background">#FF090F08</color>
+    <color name="ctb_on_background">#FFE8EDE5</color>
+    <color name="ctb_surface">#FF0F150E</color>
+    <color name="ctb_on_surface">#FFE8EDE5</color>
+    <color name="ctb_surface_variant">#FF1B231A</color>
+    <color name="ctb_on_surface_variant">#FFB2BCAD</color>
+    <color name="ctb_outline">#FF3C4A38</color>
+
+    <!-- Erro -->
+    <color name="ctb_error">#FFFF5449</color>
+    <color name="ctb_on_error">#FF410002</color>
 </resources>
