@@ -1,8 +1,11 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.CTBrothers" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorSurfaceContainerLowest">@color/ctb_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/ctb_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/ctb_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/ctb_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/ctb_surface_container_highest</item>
     </style>
 
     <style name="Theme.CTBrothers" parent="Base.Theme.CTBrothers" />
