@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">CT Brothers</string>
+
+    <string name="students_title">Alunos</string>
+    <string name="students_search_hint">Buscar aluno pelo nome</string>
+    <string name="students_empty">Nenhum aluno cadastrado ainda</string>
+    <string name="students_empty_search">Nenhum aluno encontrado para essa busca</string>
+    <string name="student_details">%1$d anos · %2$s</string>
+    <string name="student_status_active">Ativo</string>
+    <string name="student_status_inactive">Inativo</string>
+    <string name="student_status_frozen">Trancado</string>
 </resources>
