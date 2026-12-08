@@ -27,4 +27,11 @@
     <!-- Erro -->
     <color name="ctb_error">#FFFF5449</color>
     <color name="ctb_on_error">#FF410002</color>
+
+    <!-- Camadas de superfície (do mais escuro ao mais claro) -->
+    <color name="ctb_surface_container_lowest">#FF050A05</color>
+    <color name="ctb_surface_container_low">#FF0D130C</color>
+    <color name="ctb_surface_container">#FF121910</color>
+    <color name="ctb_surface_container_high">#FF182016</color>
+    <color name="ctb_surface_container_highest">#FF1F281D</color>
 </resources>
