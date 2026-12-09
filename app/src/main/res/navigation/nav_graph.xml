@@ -9,5 +9,21 @@
         android:id="@+id/studentListFragment"
         android:name="com.yurifarias.ctbrothers.ui.students.StudentListFragment"
         android:label="@string/students_title"
-        tools:layout="@layout/fragment_student_list" />
+        tools:layout="@layout/fragment_student_list">
+        <action
+            android:id="@+id/action_list_to_form"
+            app:destination="@id/studentFormFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/studentFormFragment"
+        android:name="com.yurifarias.ctbrothers.ui.students.StudentFormFragment"
+        android:label="@string/form_title_new"
+        tools:layout="@layout/fragment_student_form">
+        <!-- O nome precisa ser igual a StudentFormViewModel.STUDENT_ID_KEY. 0 = aluno novo. -->
+        <argument
+            android:name="studentId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
 </navigation>
