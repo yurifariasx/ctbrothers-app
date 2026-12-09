@@ -9,6 +9,7 @@
     <string name="student_status_active">Ativo</string>
     <string name="student_status_inactive">Inativo</string>
     <string name="student_status_frozen">Trancado</string>
+    <string name="students_add">Novo aluno</string>
 
     <!-- Formulário de aluno -->
     <string name="form_title_new">Novo aluno</string>
@@ -26,6 +27,7 @@
     <string name="form_saved">Aluno salvo</string>
     <string name="form_save_failed">Não foi possível salvar. Tente novamente.</string>
     <string name="form_student_not_found">Aluno não encontrado</string>
+
 
     <!-- Mensagens de erro dos campos -->
     <string name="error_required">Campo obrigatório</string>

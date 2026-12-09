@@ -9,6 +9,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import com.yurifarias.ctbrothers.R
 import com.yurifarias.ctbrothers.databinding.FragmentStudentListBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -23,13 +24,18 @@ class StudentListFragment : Fragment(R.layout.fragment_student_list) {
     private val binding get() = _binding!!
 
     private val viewModel: StudentListViewModel by viewModels()
-    private val adapter = StudentAdapter()
+
+    // Tocar em um aluno abre o formulário de edição.
+    private val adapter = StudentAdapter { student -> openForm(student.id) }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentStudentListBinding.bind(view)
 
         binding.studentsList.adapter = adapter
+
+        // O botão de adicionar abre o formulário vazio (id 0 = aluno novo).
+        binding.addStudentButton.setOnClickListener { openForm(NEW_STUDENT_ID) }
 
         // A cada letra digitada, avisa o ViewModel.
         binding.searchInput.doAfterTextChanged { text ->
@@ -42,6 +48,10 @@ class StudentListFragment : Fragment(R.layout.fragment_student_list) {
                 viewModel.uiState.collect(::render)
             }
         }
+    }
+
+    private fun openForm(studentId: Long) {
+        findNavController().navigate(StudentListFragmentDirections.actionListToForm(studentId))
     }
 
     // Desenha a tela a partir do estado: a tela não decide nada, só mostra.
@@ -58,5 +68,9 @@ class StudentListFragment : Fragment(R.layout.fragment_student_list) {
         // Libera o binding para não vazar memória.
         _binding = null
         super.onDestroyView()
+    }
+
+    private companion object {
+        const val NEW_STUDENT_ID = 0L
     }
 }

@@ -13,12 +13,17 @@ import com.yurifarias.ctbrothers.domain.model.StudentStatus
 import androidx.appcompat.R as AppCompatR
 import com.google.android.material.R as MaterialR
 
-/** Desenha a lista de alunos. O ListAdapter só atualiza os itens que mudaram. */
-class StudentAdapter : ListAdapter<Student, StudentAdapter.StudentViewHolder>(DiffCallback) {
+/**
+ * Desenha a lista de alunos. O ListAdapter só atualiza os itens que mudaram.
+ * [onStudentClick] é chamado quando o usuário toca em um aluno.
+ */
+class StudentAdapter(
+    private val onStudentClick: (Student) -> Unit,
+) : ListAdapter<Student, StudentAdapter.StudentViewHolder>(DiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StudentViewHolder {
         val binding = ItemStudentBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        return StudentViewHolder(binding)
+        return StudentViewHolder(binding, onStudentClick)
     }
 
     override fun onBindViewHolder(holder: StudentViewHolder, position: Int) {
@@ -27,6 +32,7 @@ class StudentAdapter : ListAdapter<Student, StudentAdapter.StudentViewHolder>(Di
 
     class StudentViewHolder(
         private val binding: ItemStudentBinding,
+        private val onStudentClick: (Student) -> Unit,
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(student: Student) {
@@ -36,8 +42,10 @@ class StudentAdapter : ListAdapter<Student, StudentAdapter.StudentViewHolder>(Di
             binding.detailsText.text =
                 context.getString(R.string.student_details, student.ageOn(), student.phone)
             binding.statusText.setText(student.status.labelRes())
+            binding.root.setOnClickListener { onStudentClick(student) }
 
             // Ativo em verde (cor da marca); os demais em cinza discreto.
+            // colorPrimary vem do AppCompat; colorOnSurfaceVariant vem do Material.
             val colorAttr = if (student.status == StudentStatus.ACTIVE) {
                 AppCompatR.attr.colorPrimary
             } else {
