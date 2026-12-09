@@ -7,7 +7,7 @@ Permite que os donos controlem alunos, planos, matrículas e pagamentos de forma
 
 ## Funcionalidades planejadas
 
-- [ ] Cadastro e gestão de alunos
+- [x] Cadastro e gestão de alunos (lista, busca, cadastro, edição e situação da matrícula)
 - [ ] Planos e matrículas por modalidade
 - [ ] Controle de pagamentos e inadimplência
 - [ ] Dashboard financeiro e de alunos ativos
