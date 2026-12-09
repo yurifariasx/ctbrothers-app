@@ -1,11 +1,31 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.CTBrothers" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.CTBrothers" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/ctb_primary</item>
+        <item name="colorOnPrimary">@color/ctb_on_primary</item>
+        <item name="colorPrimaryContainer">@color/ctb_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/ctb_on_primary_container</item>
+
+        <item name="colorSecondary">@color/ctb_secondary</item>
+        <item name="colorOnSecondary">@color/ctb_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/ctb_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/ctb_on_secondary_container</item>
+
+        <item name="android:colorBackground">@color/ctb_background</item>
+        <item name="colorOnBackground">@color/ctb_on_background</item>
+        <item name="colorSurface">@color/ctb_surface</item>
+        <item name="colorOnSurface">@color/ctb_on_surface</item>
+        <item name="colorSurfaceVariant">@color/ctb_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/ctb_on_surface_variant</item>
+        <item name="colorOutline">@color/ctb_outline</item>
+
         <item name="colorSurfaceContainerLowest">@color/ctb_surface_container_lowest</item>
         <item name="colorSurfaceContainerLow">@color/ctb_surface_container_low</item>
         <item name="colorSurfaceContainer">@color/ctb_surface_container</item>
         <item name="colorSurfaceContainerHigh">@color/ctb_surface_container_high</item>
         <item name="colorSurfaceContainerHighest">@color/ctb_surface_container_highest</item>
+
+        <item name="colorError">@color/ctb_error</item>
+        <item name="colorOnError">@color/ctb_on_error</item>
     </style>
 
     <style name="Theme.CTBrothers" parent="Base.Theme.CTBrothers" />
