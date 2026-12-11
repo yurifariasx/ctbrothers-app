@@ -3,6 +3,8 @@ package com.yurifarias.ctbrothers.di
 import android.content.Context
 import androidx.room.Room
 import com.yurifarias.ctbrothers.data.local.AppDatabase
+import com.yurifarias.ctbrothers.data.local.EnrollmentDao
+import com.yurifarias.ctbrothers.data.local.PlanDao
 import com.yurifarias.ctbrothers.data.local.StudentDao
 import dagger.Module
 import dagger.Provides
@@ -25,4 +27,10 @@ object DatabaseModule {
 
     @Provides
     fun provideStudentDao(database: AppDatabase): StudentDao = database.studentDao()
+
+    @Provides
+    fun providePlanDao(database: AppDatabase): PlanDao = database.planDao()
+
+    @Provides
+    fun provideEnrollmentDao(database: AppDatabase): EnrollmentDao = database.enrollmentDao()
 }
