@@ -26,4 +26,10 @@
             android:defaultValue="0L"
             app:argType="long" />
     </fragment>
+
+    <fragment
+        android:id="@+id/planListFragment"
+        android:name="com.yurifarias.ctbrothers.ui.plans.PlanListFragment"
+        android:label="@string/plans_title"
+        tools:layout="@layout/fragment_plan_list" />
 </navigation>

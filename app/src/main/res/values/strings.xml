@@ -43,4 +43,25 @@
         <item>@string/student_status_inactive</item>
         <item>@string/student_status_frozen</item>
     </string-array>
+
+    <!-- Navegação -->
+    <string name="nav_students">Alunos</string>
+    <string name="nav_plans">Planos</string>
+
+    <!-- Planos -->
+    <string name="plans_title">Planos</string>
+    <string name="plans_empty">Nenhum plano cadastrado ainda</string>
+    <string name="plan_status_active">Ativo</string>
+    <string name="plan_status_inactive">Desativado</string>
+    <string name="plan_price_and_billing">%1$s · %2$s</string>
+    <string name="billing_monthly">Mensal</string>
+    <string name="billing_quarterly">Trimestral</string>
+    <string name="billing_semiannual">Semestral</string>
+    <string name="billing_yearly">Anual</string>
+    <string name="billing_every_n_months">A cada %d meses</string>
+    <string name="modality_mma">MMA</string>
+    <string name="modality_boxing">Boxe</string>
+    <string name="modality_muay_thai">Muay Thai</string>
+    <string name="modality_jiu_jitsu">Jiu-Jitsu</string>
+    <string name="modality_functional">Funcional</string>
 </resources>
