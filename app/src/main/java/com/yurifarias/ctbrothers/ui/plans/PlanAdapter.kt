@@ -13,12 +13,17 @@ import com.yurifarias.ctbrothers.util.formatAsCurrency
 import androidx.appcompat.R as AppCompatR
 import com.google.android.material.R as MaterialR
 
-/** Desenha a lista de planos. O ListAdapter só atualiza os itens que mudaram. */
-class PlanAdapter : ListAdapter<Plan, PlanAdapter.PlanViewHolder>(DiffCallback) {
+/**
+ * Desenha a lista de planos. O ListAdapter só atualiza os itens que mudaram.
+ * [onPlanClick] é chamado quando o usuário toca em um plano.
+ */
+class PlanAdapter(
+    private val onPlanClick: (Plan) -> Unit,
+) : ListAdapter<Plan, PlanAdapter.PlanViewHolder>(DiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PlanViewHolder {
         val binding = ItemPlanBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        return PlanViewHolder(binding)
+        return PlanViewHolder(binding, onPlanClick)
     }
 
     override fun onBindViewHolder(holder: PlanViewHolder, position: Int) {
@@ -27,6 +32,7 @@ class PlanAdapter : ListAdapter<Plan, PlanAdapter.PlanViewHolder>(DiffCallback) 
 
     class PlanViewHolder(
         private val binding: ItemPlanBinding,
+        private val onPlanClick: (Plan) -> Unit,
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(plan: Plan) {
@@ -42,6 +48,7 @@ class PlanAdapter : ListAdapter<Plan, PlanAdapter.PlanViewHolder>(DiffCallback) 
             binding.statusText.setText(
                 if (plan.isActive) R.string.plan_status_active else R.string.plan_status_inactive,
             )
+            binding.root.setOnClickListener { onPlanClick(plan) }
 
             // Ativo em verde (cor da marca); desativado em cinza discreto.
             val colorAttr = if (plan.isActive) {

@@ -31,5 +31,21 @@
         android:id="@+id/planListFragment"
         android:name="com.yurifarias.ctbrothers.ui.plans.PlanListFragment"
         android:label="@string/plans_title"
-        tools:layout="@layout/fragment_plan_list" />
+        tools:layout="@layout/fragment_plan_list">
+        <action
+            android:id="@+id/action_planList_to_planForm"
+            app:destination="@id/planFormFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/planFormFragment"
+        android:name="com.yurifarias.ctbrothers.ui.plans.PlanFormFragment"
+        android:label="@string/plan_form_title_new"
+        tools:layout="@layout/fragment_plan_form">
+        <!-- O nome precisa ser igual a PlanFormViewModel.PLAN_ID_KEY. 0 = plano novo. -->
+        <argument
+            android:name="planId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
 </navigation>
