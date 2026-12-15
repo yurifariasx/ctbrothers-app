@@ -64,4 +64,27 @@
     <string name="modality_muay_thai">Muay Thai</string>
     <string name="modality_jiu_jitsu">Jiu-Jitsu</string>
     <string name="modality_functional">Funcional</string>
+
+    <!-- Formulário de plano -->
+    <string name="plans_add">Novo plano</string>
+    <string name="plan_form_title_new">Novo plano</string>
+    <string name="plan_form_title_edit">Editar plano</string>
+    <string name="plan_form_name">Nome do plano</string>
+    <string name="plan_form_price">Valor da cobrança</string>
+    <string name="plan_form_billing">Cobrança</string>
+    <string name="plan_form_modalities">Modalidades incluídas</string>
+    <string name="plan_form_active">Plano ativo</string>
+    <string name="plan_form_active_hint">Planos desativados não aceitam novas matrículas</string>
+    <string name="plan_form_saved">Plano salvo</string>
+    <string name="plan_form_not_found">Plano não encontrado</string>
+    <string name="error_invalid_price">Digite um valor válido, como 150,00</string>
+    <string name="error_no_modality">Escolha pelo menos uma modalidade</string>
+
+    <!-- Opções do seletor de cobrança (a ordem segue BILLING_MONTHS_OPTIONS) -->
+    <string-array name="billing_labels">
+        <item>@string/billing_monthly</item>
+        <item>@string/billing_quarterly</item>
+        <item>@string/billing_semiannual</item>
+        <item>@string/billing_yearly</item>
+    </string-array>
 </resources>

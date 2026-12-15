@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import com.yurifarias.ctbrothers.R
 import com.yurifarias.ctbrothers.domain.model.Modality
 import com.yurifarias.ctbrothers.domain.model.Plan
+import com.yurifarias.ctbrothers.domain.validation.PlanFieldError
 
 /** Nome em português de cada modalidade, para exibir na tela. */
 @StringRes
@@ -16,17 +17,29 @@ fun Modality.labelRes(): Int = when (this) {
     Modality.FUNCTIONAL -> R.string.modality_functional
 }
 
-/** Período de cobrança em palavras (1 = Mensal, 3 = Trimestral...). */
-fun Plan.billingLabel(context: Context): String = when (billingMonths) {
+/** Período de cobrança em palavras, a partir do número de meses (1 = Mensal, 3 = Trimestral...). */
+fun billingMonthsLabel(context: Context, months: Int): String = when (months) {
     1 -> context.getString(R.string.billing_monthly)
     3 -> context.getString(R.string.billing_quarterly)
     6 -> context.getString(R.string.billing_semiannual)
     12 -> context.getString(R.string.billing_yearly)
-    else -> context.getString(R.string.billing_every_n_months, billingMonths)
+    else -> context.getString(R.string.billing_every_n_months, months)
 }
+
+/** Período de cobrança do plano em palavras. */
+fun Plan.billingLabel(context: Context): String = billingMonthsLabel(context, billingMonths)
 
 /** Modalidades do plano separadas por " · ", sempre na mesma ordem. */
 fun Plan.modalitiesLabel(context: Context): String =
     modalities
         .sortedBy { it.ordinal }
         .joinToString(" · ") { context.getString(it.labelRes()) }
+
+/** Mensagem em português de cada erro de validação do plano, para exibir no campo. */
+@StringRes
+fun PlanFieldError.messageRes(): Int = when (this) {
+    PlanFieldError.REQUIRED -> R.string.error_required
+    PlanFieldError.NAME_TOO_SHORT -> R.string.error_name_too_short
+    PlanFieldError.INVALID_PRICE -> R.string.error_invalid_price
+    PlanFieldError.NO_MODALITY -> R.string.error_no_modality
+}
