@@ -25,6 +25,21 @@
             android:name="studentId"
             android:defaultValue="0L"
             app:argType="long" />
+        <action
+            android:id="@+id/action_studentForm_to_enrollment"
+            app:destination="@id/enrollmentFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/enrollmentFragment"
+        android:name="com.yurifarias.ctbrothers.ui.enrollment.EnrollmentFragment"
+        android:label="@string/enrollment_title"
+        tools:layout="@layout/fragment_enrollment">
+        <!-- O nome precisa ser igual a EnrollmentViewModel.STUDENT_ID_KEY. -->
+        <argument
+            android:name="studentId"
+            android:defaultValue="0L"
+            app:argType="long" />
     </fragment>
 
     <fragment
