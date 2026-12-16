@@ -87,4 +87,30 @@
         <item>@string/billing_semiannual</item>
         <item>@string/billing_yearly</item>
     </string-array>
+
+    <!-- Matrícula -->
+    <string name="cancel">Cancelar</string>
+    <string name="enrollment_title">Matrícula</string>
+    <string name="enrollment_manage">Gerenciar matrícula</string>
+    <string name="enrollment_current_title">Matrícula em vigor</string>
+    <string name="enrollment_since">Desde %1$s</string>
+    <string name="enrollment_due_day">Vence todo dia %1$d</string>
+    <string name="enrollment_end">Encerrar matrícula</string>
+    <string name="enrollment_end_title">Encerrar matrícula?</string>
+    <string name="enrollment_end_message">A matrícula será encerrada hoje. O histórico fica guardado e o aluno poderá se matricular de novo depois.</string>
+    <string name="enrollment_end_confirm">Encerrar</string>
+    <string name="enrollment_new_title">Nova matrícula</string>
+    <string name="enrollment_no_plans">Cadastre um plano ativo na aba Planos antes de matricular o aluno.</string>
+    <string name="enrollment_plan">Plano</string>
+    <string name="enrollment_plan_option">%1$s · %2$s</string>
+    <string name="enrollment_start_date">Data de início</string>
+    <string name="enrollment_due_day_label">Dia de vencimento</string>
+    <string name="enrollment_enroll">Matricular</string>
+    <string name="enrollment_enrolled">Matrícula realizada</string>
+    <string name="enrollment_ended">Matrícula encerrada</string>
+    <string name="enrollment_error_choose_plan">Escolha um plano</string>
+    <string name="enrollment_error_already_enrolled">Este aluno já tem uma matrícula em vigor. Encerre a atual antes de criar outra.</string>
+    <string name="enrollment_error_plan_unavailable">Este plano não está mais disponível para novas matrículas.</string>
+    <string name="enrollment_error_end_before_start">A matrícula começa depois de hoje, então não pode ser encerrada hoje.</string>
+    <string name="enrollment_error_failed">Não foi possível concluir. Tente novamente.</string>
 </resources>
