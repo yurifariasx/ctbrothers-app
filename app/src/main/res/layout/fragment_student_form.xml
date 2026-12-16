@@ -161,6 +161,15 @@
                         android:inputType="none"
                         app:simpleItems="@array/student_status_labels" />
                 </com.google.android.material.textfield.TextInputLayout>
+                <!-- Só aparece ao editar um aluno existente -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/manageEnrollmentButton"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/enrollment_manage"
+                    android:visibility="gone" />
             </LinearLayout>
         </ScrollView>
 

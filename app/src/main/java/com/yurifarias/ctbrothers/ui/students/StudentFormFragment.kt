@@ -25,6 +25,7 @@ import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.launch
+import androidx.navigation.fragment.navArgs
 
 /** Tela de cadastro e de edição de aluno. */
 @AndroidEntryPoint
@@ -36,6 +37,9 @@ class StudentFormFragment : Fragment(R.layout.fragment_student_form) {
 
     private val viewModel: StudentFormViewModel by viewModels()
 
+    // Argumentos da navegação (o id do aluno). A classe é gerada pelo Safe Args.
+    private val args: StudentFormFragmentArgs by navArgs()
+
     // Formato brasileiro de data, usado para mostrar no campo.
     private val dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
@@ -45,6 +49,11 @@ class StudentFormFragment : Fragment(R.layout.fragment_student_form) {
 
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.saveButton.setOnClickListener { viewModel.onSaveClick() }
+        binding.manageEnrollmentButton.setOnClickListener {
+            findNavController().navigate(
+                StudentFormFragmentDirections.actionStudentFormToEnrollment(args.studentId),
+            )
+        }
 
         setupTextFields()
         setupBirthDate()
@@ -136,6 +145,7 @@ class StudentFormFragment : Fragment(R.layout.fragment_student_form) {
         binding.content.isVisible = !state.isLoading
         binding.saveButton.isEnabled = !state.isLoading && !state.isSaving
         binding.statusLayout.isVisible = state.isEditing
+        binding.manageEnrollmentButton.isVisible = state.isEditing
 
         val input = state.input
         binding.fullNameInput.setTextIfChanged(input.fullName)
