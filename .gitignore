@@ -33,3 +33,8 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Chave de assinatura e senhas (nunca versionar)
+keystore.properties
+*.jks
+*.keystore
