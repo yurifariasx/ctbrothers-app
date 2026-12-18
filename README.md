@@ -33,6 +33,17 @@ Permite que os donos controlem alunos, planos, matrículas e pagamentos de forma
 2. Abra no Android Studio (versão estável mais recente).
 3. Aguarde a sincronização do Gradle e execute em um emulador ou dispositivo (Android 8.0+).
 
+## Versão de testes
+
+Baixe o APK mais recente na página de [Releases](https://github.com/yurifariasx/ctbrothers-app/releases).
+
+Para instalar:
+1. Abra o arquivo `.apk` no celular (Android 8.0 ou superior).
+2. Permita a instalação de apps desconhecidos quando o Android pedir.
+3. Toque em **Instalar** (o aviso do Play Protect é esperado, porque o app não está na loja).
+
+> Os dados ficam armazenados apenas no aparelho. Use dados fictícios nos testes.
+
 ## Roadmap
 
 1. Fundação do projeto e arquitetura
